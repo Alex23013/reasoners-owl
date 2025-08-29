@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://ejemplo.org/animales#"
+     xml:base="http://ejemplo.org/animales"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
+    <!-- Ontología -->
+    <owl:Ontology rdf:about="http://ejemplo.org/animalesInferencia"/>
+
+    <!-- Clases -->
+    <owl:Class rdf:about="http://ejemplo.org/animales#Animal"/>
+    <owl:Class rdf:about="http://ejemplo.org/animales#Mamifero">
+        <rdfs:subClassOf rdf:resource="http://ejemplo.org/animales#Animal"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ejemplo.org/animales#Carne"/>
+    <owl:Class rdf:about="http://ejemplo.org/animales#Carnivoro">
+        <rdfs:subClassOf rdf:resource="http://ejemplo.org/animales#Animal"/>
+    </owl:Class>
+
+    <!-- Propiedad -->
+    <owl:ObjectProperty rdf:about="http://ejemplo.org/animales#come">
+        <rdfs:domain rdf:resource="http://ejemplo.org/animales#Animal"/>
+        <rdfs:range rdf:resource="http://ejemplo.org/animales#Carne"/>
+    </owl:ObjectProperty>
+
+    <!-- Individuos -->
+    <owl:NamedIndividual rdf:about="http://ejemplo.org/animales#firulais">
+        <rdf:type rdf:resource="http://ejemplo.org/animales#Mamifero"/>
+        <come rdf:resource="http://ejemplo.org/animales#carne1"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://ejemplo.org/animales#carne1">
+        <rdf:type rdf:resource="http://ejemplo.org/animales#Carne"/>
+    </owl:NamedIndividual>
+
+    <!-- Variables SWRL -->
+    <swrl:Variable rdf:about="http://ejemplo.org/animales#x"/>
+    <swrl:Variable rdf:about="http://ejemplo.org/animales#y"/>
+
+    <!-- Regla SWRL -->
+    <swrl:Imp rdf:about="http://ejemplo.org/animales#ReglaMamiferoComeCarne">
+        <swrl:body>
+            <swrl:AtomList>
+                <rdf:first>
+                    <swrl:ClassAtom>
+                        <swrl:classPredicate rdf:resource="http://ejemplo.org/animales#Mamifero"/>
+                        <swrl:argument1 rdf:resource="http://ejemplo.org/animales#x"/>
+                    </swrl:ClassAtom>
+                </rdf:first>
+                <rdf:rest>
+                    <swrl:AtomList>
+                        <rdf:first>
+                            <swrl:IndividualPropertyAtom>
+                                <swrl:propertyPredicate rdf:resource="http://ejemplo.org/animales#come"/>
+                                <swrl:argument1 rdf:resource="http://ejemplo.org/animales#x"/>
+                                <swrl:argument2 rdf:resource="http://ejemplo.org/animales#y"/>
+                            </swrl:IndividualPropertyAtom>
+                        </rdf:first>
+                        <rdf:rest>
+                            <swrl:AtomList>
+                                <rdf:first>
+                                    <swrl:ClassAtom>
+                                        <swrl:classPredicate rdf:resource="http://ejemplo.org/animales#Carne"/>
+                                        <swrl:argument1 rdf:resource="http://ejemplo.org/animales#y"/>
+                                    </swrl:ClassAtom>
+                                </rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </swrl:AtomList>
+                        </rdf:rest>
+                    </swrl:AtomList>
+                </rdf:rest>
+            </swrl:AtomList>
+        </swrl:body>
+        <swrl:head>
+            <swrl:AtomList>
+                <rdf:first>
+                    <swrl:ClassAtom>
+                        <swrl:classPredicate rdf:resource="http://ejemplo.org/animales#Carnivoro"/>
+                        <swrl:argument1 rdf:resource="http://ejemplo.org/animales#x"/>
+                    </swrl:ClassAtom>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+        </swrl:head>
+    </swrl:Imp>
+
+</rdf:RDF>

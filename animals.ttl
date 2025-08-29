@@ -1,0 +1,115 @@
+@prefix : <http://ejemplo.org/animales#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@prefix rule: <http://ejemplo.org/animales/rules#> .
+
+#################################################################
+# Ontología
+#################################################################
+
+:AnimalesOntology rdf:type owl:Ontology .
+
+#################################################################
+# Clases
+#################################################################
+
+:Animal rdf:type owl:Class .
+
+:Mamifero rdf:type owl:Class ;
+          rdfs:subClassOf :Animal .
+
+:Ave rdf:type owl:Class ;
+     rdfs:subClassOf :Animal .
+
+:Perro rdf:type owl:Class ;
+       rdfs:subClassOf :Mamifero .
+
+:Gato rdf:type owl:Class ;
+      rdfs:subClassOf :Mamifero .
+
+:Pinguino rdf:type owl:Class ;
+          rdfs:subClassOf :Ave .
+
+:Carnivoro rdf:type owl:Class ;
+           rdfs:subClassOf :Animal .
+
+#################################################################
+# Propiedades de objeto
+#################################################################
+
+:tieneHabitat rdf:type owl:ObjectProperty ;
+              rdfs:domain :Animal ;
+              rdfs:range :Habitat .
+
+:come rdf:type owl:ObjectProperty ;
+      rdfs:domain :Animal ;
+      rdfs:range :Alimento .
+
+#################################################################
+# Clases auxiliares
+#################################################################
+
+:Habitat rdf:type owl:Class .
+:Tierra rdf:type owl:Class ;
+        rdfs:subClassOf :Habitat .
+:Aire rdf:type owl:Class ;
+      rdfs:subClassOf :Habitat .
+
+:Alimento rdf:type owl:Class .
+:Carne rdf:type owl:Class ;
+       rdfs:subClassOf :Alimento .
+
+#################################################################
+# Restricciones (axiomas)
+#################################################################
+
+# Mamífero ≡ Animal ⊓ (tieneHabitat some Tierra)
+:Mamifero owl:equivalentClass [
+    rdf:type owl:Class ;
+    owl:intersectionOf ( 
+        :Animal 
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :tieneHabitat ;
+          owl:someValuesFrom :Tierra
+        ]
+    )
+] .
+
+# Ave ≡ Animal ⊓ (tieneHabitat some Aire)
+:Ave owl:equivalentClass [
+    rdf:type owl:Class ;
+    owl:intersectionOf ( 
+        :Animal 
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :tieneHabitat ;
+          owl:someValuesFrom :Aire
+        ]
+    )
+] .
+
+#################################################################
+# Individuos (A-Box)
+#################################################################
+
+:firulais rdf:type :Perro ;
+          :tieneHabitat :tierra1 ;
+          :come :carne1 .
+
+:michi rdf:type :Gato ;
+       :tieneHabitat :tierra2 .
+
+:pingu rdf:type :Pinguino ;
+       :tieneHabitat :aire1 .
+
+#################################################################
+# Instancias de clases auxiliares
+#################################################################
+
+:tierra1 rdf:type :Tierra .
+:tierra2 rdf:type :Tierra .
+:aire1 rdf:type :Aire .
+:carne1 rdf:type :Carne .
